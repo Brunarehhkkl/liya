@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cangerburgin - Hamburguesas Gourmet de Ensueño</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Bebas+Neue&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Variables y reset */
+        :root {
+            --primary: #E74C3C;
+            --secondary: #F39C12;
+            --accent: #C0392B;
+            --dark: #2C3E50;
+            --light: #ECF0F1;
+            --text: #34495E;
+            --white: #FFFFFF;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --radius: 12px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Bebas Neue', cursive;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 0 5%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+            font-size: 36px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin: 0 18px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-actions a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 18px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .header-actions a:hover {
+            color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 12px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)),
+                url('https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2015&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            text-align: center;
+            padding: 180px 20px 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 82px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
+            line-height: 1;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            font-weight: 400;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            transition: var(--transition);
+            cursor: pointer;
+            gap: 10px;
+            box-shadow: var(--shadow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 3px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .floating-burgers {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .burger {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1998&q=80') center/cover;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: float 18s infinite linear;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-25px) rotate(180deg);
+            }
+
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 120px 20px;
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 80px;
+            color: var(--text);
+            opacity: 0.8;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transform: rotate(-2deg);
+            transition: var(--transition);
+        }
+
+        .about-image:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-content h3 {
+            font-size: 42px;
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+
+        .about-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: var(--text);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .feature-icon {
+            background: var(--primary);
+            color: var(--white);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .feature-text p {
+            font-size: 16px;
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 120px 20px;
+            background: linear-gradient(to bottom, var(--light), var(--white));
+        }
+
+        .products-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            z-index: 2;
+        }
+
+        .product-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-category {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .product-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .product-description {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: var(--text);
+            opacity: 0.8;
+        }
+
+        .product-ingredients {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .ingredient-tag {
+            background: var(--light);
+            color: var(--text);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .product-price span {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text);
+            opacity: 0.7;
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+
+        .add-to-cart {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 120px 20px;
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)),
+                url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .testimonials-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 3px solid var(--secondary);
+            overflow: hidden;
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-text {
+            font-size: 18px;
+            font-style: italic;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-role {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .rating {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 120px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta h2 {
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 22px;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            opacity: 0.9;
+        }
+
+        .offer {
+            background: var(--secondary);
+            color: var(--dark);
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 80px 20px 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 15px;
+        }
+
+        .footer-column a {
+            text-decoration: none;
+            color: var(--light);
+            transition: var(--transition);
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+            opacity: 1;
+            padding-left: 5px;
+        }
+
+        .footer-newsletter p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .newsletter-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-btn:hover {
+            background: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            transition: var(--transition);
+            font-size: 18px;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 62px;
+            }
+
+            .section-title {
+                font-size: 44px;
+            }
+
+            .about-container {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 20px;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                padding: 150px 20px 80px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <i class="fas fa-hamburger"></i>
+            Canger<span>burgin</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#about">Nosotros</a></li>
+                <li><a href="#products">Hamburguesas</a></li>
+                <li><a href="#testimonials">Opiniones</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="#"><i class="fas fa-search"></i></a>
+            <a href="#">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">2</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-burgers" id="burgers-container"></div>
+        <div class="hero-content">
+            <h1>CANGERBURGIN</h1>
+            <h2>Hamburguesas Gourmet de Ensueño</h2>
+            <p>Descubre la experiencia gastronómica más explosiva de sabores. Nuestras hamburguesas artesanales te
+                transportarán a otro nivel de placer culinario.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">
+                    <i class="fas fa-utensils"></i>
+                    Ver Menú
+                </a>
+                <a href="#about" class="btn btn-secondary">
+                    <i class="fas fa-play-circle"></i>
+                    Nuestra Historia
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">NUESTRA FILOSOFÍA</h2>
+        <p class="section-subtitle">Calidad, sabor y pasión en cada hamburguesa que creamos</p>
+        <div class="about-container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2015&q=80"
+                    alt="Nuestra filosofía">
+            </div>
+            <div class="about-content">
+                <h3>Más que una hamburguesa, una experiencia</h3>
+                <p>En Cangerburgin, reinventamos el concepto de hamburguesa. Cada creación es el resultado de horas de
+                    experimentación con ingredientes premium y técnicas culinarias innovadoras.</p>
+                <p>Nuestras carnes son 100% de res Angus, maduradas por 21 días y mezcladas con nuestro secreto blend de
+                    especias que realza su sabor natural.</p>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-drumstick-bite"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Carne Premium</h4>
+                            <p>Res Angus 100% con 21 días de maduración</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-bread-slice"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Pan Artesanal</h4>
+                            <p>Elaborado diariamente en nuestra panadería</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-cheese"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Ingredientes Selectos</h4>
+                            <p>Quesos y vegetales de la más alta calidad</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Entrega Express</h4>
+                            <p>Llegamos en 30 minutos o te devolvemos tu dinero</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <h2 class="section-title">NUESTRAS HAMBURGUESAS</h2>
+        <p class="section-subtitle">Elige tu favorita entre nuestras creaciones gourmet</p>
+
+        <div class="products-container">
+            <div class="product-card">
+                <div class="product-badge">Más Pedida</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1998&q=80"
+                        alt="Cangerburgin Clásica">
+                </div>
+                <div class="product-content">
+                    <span class="product-category">Clásica</span>
+                    <h3 class="product-title">Cangerburgin Original</h3>
+                    <p class="product-description">Nuestra hamburguesa insignia con doble carne, queso cheddar, bacon
+                        crujiente y nuestra salsa secreta.</p>
+                    <div class="product-ingredients">
+                        <span class="ingredient-tag">Doble Carne</span>
+                        <span class="ingredient-tag">Queso Cheddar</span>
+                        <span class="ingredient-tag">Bacon</span>
+                        <span class="ingredient-tag">Salsa Secreta</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$14.99 <span>$17.99</span></div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge">Picante</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80"
+                        alt="Cangerburgin Picante">
+                </div>
+                <div class="product-content">
+                    <span class="product-category">Especialidad</span>
+                    <h3 class="product-title">Diablo Infernal</h3>
+                    <p class="product-description">Para valientes: carne picante, jalapeños, queso pepper jack y nuestra
+                        salsa diablo con ghost pepper.</p>
+                    <div class="product-ingredients">
+                        <span class="ingredient-tag">Carne Picante</span>
+                        <span class="ingredient-tag">Jalapeños</span>
+                        <span class="ingredient-tag">Queso Pepper Jack</span>
+                        <span class="ingredient-tag">Salsa Diablo</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$16.99</div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge">Vegetariana</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1525059696034-4967a7290042?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80"
+                        alt="Cangerburgin Vegetariana">
+                </div>
+                <div class="product-content">
+                    <span class="product-category">Vegetariana</span>
+                    <h3 class="product-title">Verde & Fresca</h3>
+                    <p class="product-description">Hamburguesa de lentejas y quinoa con aguacate, rúcula, tomate y
+                        mayonesa de albahaca.</p>
+                    <div class="product-ingredients">
+                        <span class="ingredient-tag">Lentejas</span>
+                        <span class="ingredient-tag">Quinoa</span>
+                        <span class="ingredient-tag">Aguacate</span>
+                        <span class="ingredient-tag">Rúcula</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$12.99</div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge">Gourmet</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1596662951482-0c4ba74a6df6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80"
+                        alt="Cangerburgin Gourmet">
+                </div>
+                <div class="product-content">
+                    <span class="product-category">Premium</span>
+                    <h3 class="product-title">Trufa & Oro</h3>
+                    <p class="product-description">La experiencia definitiva: carne wagyu, foie gras, queso brie,
+                        cebolla caramelizada y salsa de trufa negra.</p>
+                    <div class="product-ingredients">
+                        <span class="ingredient-tag">Carne Wagyu</span>
+                        <span class="ingredient-tag">Foie Gras</span>
+                        <span class="ingredient-tag">Queso Brie</span>
+                        <span class="ingredient-tag">Salsa de Trufa</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$29.99</div>
+                        <button class="add-to-cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">LO QUE DICEN NUESTROS CLIENTES</h2>
+        <p class="section-subtitle">Descubre por qué somos la hamburguesería favorita de la ciudad</p>
+
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente 1">
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"La mejor hamburguesa que he probado en mi vida. La carne es increíblemente
+                    jugosa y los ingredientes son de primera calidad. ¡Volveré una y otra vez!"</p>
+                <h4 class="testimonial-author">Carlos Mendoza</h4>
+                <p class="testimonial-role">Food Blogger</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Cliente 2">
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Como vegetariana, es difícil encontrar hamburguesas que sean tan sabrosas.
+                    La 'Verde & Fresca' es una auténtica delicia. ¡Bravo!"</p>
+                <h4 class="testimonial-author">Ana López</h4>
+                <p class="testimonial-role">Cliente frecuente</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">
+                    <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Cliente 3">
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="testimonial-text">"La 'Diablo Infernal' es tan picante como prometen, pero el sabor es tan
+                    increíble que no puedes dejar de comer. Una experiencia única."</p>
+                <h4 class="testimonial-author">Javier Ruiz</h4>
+                <p class="testimonial-role">Amante del picante</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+        <h2>¿LISTO PARA LA MEJOR HAMBURGUESA DE TU VIDA?</h2>
+        <p>No esperes más para disfrutar de una experiencia gastronómica inolvidable</p>
+        <div class="offer">20% DE DESCUENTO EN TU PRIMER PEDIDO</div>
+        <a href="#products" class="btn btn-primary">
+            <i class="fas fa-hamburger"></i>
+            Ordenar Ahora
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Cangerburgin</h3>
+                <p>Revolucionando el mundo de las hamburguesas desde 2018. Calidad, sabor e innovación en cada creación.
+                </p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#about">Sobre Nosotros</a></li>
+                    <li><a href="#products">Nuestro Menú</a></li>
+                    <li><a href="#testimonials">Testimonios</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Horarios</h3>
+                <ul>
+                    <li>Lunes a Jueves: 11:00 - 23:00</li>
+                    <li>Viernes y Sábado: 11:00 - 00:00</li>
+                    <li>Domingo: 12:00 - 22:00</li>
+                    <li>Delivery: Todos los días hasta las 23:00</li>
+                </ul>
+            </div>
+
+            <div class="footer-column footer-newsletter">
+                <h3>Newsletter</h3>
+                <p>Suscríbete para recibir ofertas exclusivas y ser el primero en conocer nuestras nuevas creaciones.
+                </p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Tu correo electrónico" required>
+                    <button type="submit" class="newsletter-btn">Suscribirse</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2023 Cangerburgin. Todos los derechos reservados.</p>
+            <p>Diseñado con <i class="fas fa-heart" style="color: #E74C3C;"></i> para los amantes de las hamburguesas
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Crear hamburguesas flotantes
+        function createFloatingBurgers() {
+            const container = document.getElementById('burgers-container');
+            const burgerCount = 12;
+
+            for (let i = 0; i < burgerCount; i++) {
+                const burger = document.createElement('div');
+                burger.className = 'burger';
+
+                // Posición aleatoria
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const size = 40 + Math.random() * 50;
+                const delay = Math.random() * 15;
+                const duration = 12 + Math.random() * 20;
+
+                burger.style.left = `${left}%`;
+                burger.style.top = `${top}%`;
+                burger.style.width = `${size}px`;
+                burger.style.height = `${size}px`;
+                burger.style.animationDelay = `${delay}s`;
+                burger.style.animationDuration = `${duration}s`;
+
+                container.appendChild(burger);
+            }
+        }
+
+        // Botones de añadir al carrito
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function () {
+                const countElement = document.querySelector('.cart-count');
+                let count = parseInt(countElement.textContent);
+                count++;
+                countElement.textContent = count;
+
+                // Efecto visual
+                this.style.background = '#27AE60';
+                setTimeout(() => {
+                    this.style.background = '';
+                }, 500);
+
+                // Efecto de vibración en el icono del carrito
+                const cartIcon = document.querySelector('.fa-shopping-bag');
+                cartIcon.parentElement.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    cartIcon.parentElement.style.transform = 'scale(1)';
+                }, 300);
+            });
+        });
+
+        // Animación del header al hacer scroll
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(44, 62, 80, 0.98)';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.2)';
+            } else {
+                header.style.backgroundColor = 'rgba(44, 62, 80, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Efecto de aparición al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animación
+        document.querySelectorAll('.product-card, .testimonial-card, .feature-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Inicializar hamburguesas flotantes
+        createFloatingBurgers();
+    </script>
+</body>
+
+</html>
